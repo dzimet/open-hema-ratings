@@ -64,3 +64,7 @@ description.
 Early-stage single-tenant app (SQLite is fine at this scale). Planned: more
 organizer submission formats, public API, period snapshots — see the code for
 current scope.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
