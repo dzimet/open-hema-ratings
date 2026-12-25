@@ -1,0 +1,11 @@
+{% extends "ratings/base.html" %}
+{% block content %}
+<h1>Submissions</h1>
+<table class="dt">
+<thead><tr><th>Event</th><th>Date</th><th>Status</th><th class="num">Errors</th><th>Uploaded</th></tr></thead>
+<tbody>{% for s in object_list %}
+<tr><td><a href="{% url 'submission_detail' s.pk %}">{{ s.event_name }}</a></td>
+<td>{{ s.event_date }}</td><td>{{ s.status }}</td>
+<td class="num">{{ s.errors|length }}</td><td>{{ s.created_at }}</td></tr>
+{% endfor %}</tbody></table>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "ratings/base.html" %}
+{% block title %}{{ object.name }} — OpenHEMA{% endblock %}
+{% block content %}
+{% if corrections %}<p class="muted">Recent corrections affecting these bouts:{% for c in corrections %} {{ c.get_kind_display|lower }}{% if c.reason %} ({{ c.reason }}){% endif %} on {{ c.created|date:"Y-m-d" }}{% if not forloop.last %}, {% endif %}{% endfor %} — ratings recomputed.</p>{% endif %}
+<h1>{{ object.name }}</h1>
+<p class="muted">{{ object.club|default:"no club" }} {{ object.country }}</p>
+
+<h2>Ratings</h2>
+<table>
+<thead><tr><th>Category</th><th class="num">Weighted</th><th class="num">Score</th><th class="num">Dev</th><th>Confidence</th><th>Strongest opponents (win chance)</th></tr></thead>
+<tbody>
+{% for r in ratings %}
+<tr>
+ <td><a href="{% url 'ratings' r.rating_set_id %}">{{ r.rating_set }}</a></td>
+ <td class="num">{{ r.weighted|floatformat:0 }}</td>
+ <td class="num">{{ r.score|floatformat:0 }}</td>
+ <td class="num">{{ r.rd|floatformat:0 }}</td>
+ <td><span class="conf-{{ r.confidence }}"></span></td>
+ <td>{% for o in r.opponents %}{{ o.fighter.name }} ({{ o.win_chance|floatformat:2 }}){% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody></table>
+
+<h2>Rating history</h2>
+<table class="dt">
+<thead><tr><th>Event</th><th>Date</th><th>Category</th><th class="num">Score</th><th class="num">RD</th></tr></thead>
+<tbody>
+{% for h in history %}
+<tr><td><a href="{% url 'event' h.event_id %}">{{ h.event }}</a></td>
+<td>{{ h.event.start_date }}</td><td>{{ h.rating_set }}</td>
+<td class="num">{{ h.score|floatformat:0 }}</td><td class="num">{{ h.rd|floatformat:0 }}</td></tr>
+{% endfor %}
+</tbody></table>
+
+<h2>Fights</h2>
+<table class="dt">
+<thead><tr><th>Event</th><th>Category</th><th>Opponent</th><th>Result</th><th class="num">Win chance</th></tr></thead>
+<tbody>
+{% for f in fights %}
+<tr><td><a href="{% url 'event' f.event_id %}">{{ f.event }}</a></td><td>{{ f.rating_set }}</td>
+<td><a href="{% url 'fighter' f.opponent.pk %}">{{ f.opponent }}</a></td>
+<td>{% if f.result == 'd' %}D{% elif f.winner_id == object.pk %}W{% else %}L{% endif %}</td>
+<td class="num">{{ f.wc|floatformat:2|default_if_none:"—" }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endblock %}

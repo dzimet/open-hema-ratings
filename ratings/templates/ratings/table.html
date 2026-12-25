@@ -1,0 +1,23 @@
+{% extends "ratings/base.html" %}
+{% block title %}{{ rating_set.name }} — OpenHEMA{% endblock %}
+{% block content %}
+<h1>{{ rating_set.name }}</h1>
+<table class="dt">
+<thead><tr>
+ <th class="num">#</th><th>Fighter</th><th>Club</th>
+ <th class="num">Weighted</th><th class="num">Score</th><th class="num">Dev</th><th>Confidence</th>
+</tr></thead>
+<tbody>
+{% for r in rows %}
+<tr>
+ <td class="num">{{ r.rank }}</td>
+ <td><a href="{% url 'fighter' r.fighter_id %}">{{ r.fighter }}</a></td>
+ <td>{{ r.fighter.club|default:"—" }}</td>
+ <td class="num">{{ r.weighted|floatformat:0 }}</td>
+ <td class="num">{{ r.score|floatformat:0 }}</td>
+ <td class="num">{{ r.rd|floatformat:0 }}</td>
+ <td><span class="conf-{{ r.confidence }}" title="RD {{ r.rd|floatformat:0 }}"></span></td>
+</tr>
+{% endfor %}
+</tbody></table>
+{% endblock %}

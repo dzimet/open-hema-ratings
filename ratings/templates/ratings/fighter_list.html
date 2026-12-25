@@ -1,0 +1,10 @@
+{% extends "ratings/base.html" %}
+{% block content %}
+<h1>Fighters</h1>
+<table class="dt">
+<thead><tr><th>Name</th><th>Club</th><th>Country</th></tr></thead>
+<tbody>{% for f in object_list %}
+<tr><td><a href="{% url 'fighter' f.pk %}">{{ f.name }}</a></td>
+<td>{{ f.club|default:"—" }}</td><td>{{ f.country }}</td></tr>
+{% endfor %}</tbody></table>
+{% endblock %}

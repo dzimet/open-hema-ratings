@@ -1,0 +1,11 @@
+{% extends "ratings/base.html" %}
+{% block content %}
+<h1>Events</h1>
+<table class="dt">
+<thead><tr><th>Name</th><th>Date</th><th>Location</th><th class="num">Fights</th></tr></thead>
+<tbody>{% for e in object_list %}
+<tr><td><a href="{% url 'event' e.pk %}">{{ e.name }}</a></td>
+<td>{{ e.start_date }}</td><td>{{ e.location }}</td>
+<td class="num">{{ e.n_fights }}</td></tr>
+{% endfor %}</tbody></table>
+{% endblock %}

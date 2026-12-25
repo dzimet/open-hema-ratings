@@ -1,0 +1,23 @@
+{% extends "ratings/base.html" %}
+{% block content %}
+<h1>About the ratings</h1>
+<p>This site uses the <strong>Glicko-2</strong> algorithm (Mark Glickman, Harvard),
+a modernization of chess Elo. Each fighter has, per weapon category, a
+<em>score</em> and a <em>deviation</em>.</p>
+
+<p>The number that matters is the <strong>weighted rating</strong>:
+<code>weighted = score − 2 × deviation</code> — the rating we are ~97.5%
+confident you are at least. Fighters with few bouts therefore start low and
+climb fast as their deviation shrinks.</p>
+
+<p>Win chance on a fight row is the model's estimate <em>at the time of that
+fight</em>, from both fighters' score and deviation then. "Strongest
+opponents" on a profile uses current scores. Both use the Glicko-2 expected
+score formula; they will differ slightly as ratings move.</p>
+
+<p>Bouts may end in a <strong>draw or double</strong> (submit <code>d</code>);
+both fighters are scored 0.5 against each other, as Glickman's
+<code>s</code> vector prescribes.</p>
+
+<p>Confidence: green &lt; 100 deviation, yellow 100–200, red ≥ 200.</p>
+{% endblock %}

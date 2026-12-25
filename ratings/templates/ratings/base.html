@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}OpenHEMA{% endblock %}</title>
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.5/css/dataTables.dataTables.min.css">
+<style>
+ body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+ nav { background: #223; color: #fff; padding: .6em 1em; }
+ nav a { color: #cde; margin-right: 1em; text-decoration: none; }
+ main { max-width: 1100px; margin: 1em auto; padding: 0 1em; }
+ table { border-collapse: collapse; width: 100%; }
+ th, td { padding: .3em .6em; border-bottom: 1px solid #ddd; text-align: left; }
+ .num { text-align: right; font-variant-numeric: tabular-nums; }
+ .conf-high::before { content: "\25CF"; color: #2a2; }
+ .conf-medium::before { content: "\25D0"; color: #ca0; }
+ .conf-low::before { content: "\25CB"; color: #c33; }
+ .msg { background: #dfd; padding: .6em 1em; margin-bottom: 1em; }
+ ul.errors li { color: #a00; }
+ .muted { color: #777; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="{% url 'home' %}">Ratings</a>
+  <a href="{% url 'fighter_list' %}">Fighters</a>
+  <a href="{% url 'event_list' %}">Events</a>
+  <a href="{% url 'club_list' %}">Clubs</a>
+  <a href="{% url 'about' %}">About</a>
+  <a href="{% url 'submit' %}">Submit results</a>
+  {% if user.is_staff %}<a href="{% url 'submission_list' %}">Submissions</a>{% endif %}
+</nav>
+<main>
+{% if messages %}{% for m in messages %}<div class="msg">{{ m }}</div>{% endfor %}{% endif %}
+{% block content %}{% endblock %}
+</main>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.5/js/dataTables.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.jQuery) jQuery("table.dt").DataTable({ pageLength: 100 });
+});
+</script>
+</body>
+</html>

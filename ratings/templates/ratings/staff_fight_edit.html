@@ -1,0 +1,28 @@
+{% extends "ratings/base.html" %}
+{% block title %}Edit fight #{{ object.pk }} — OpenHEMA{% endblock %}
+{% block content %}
+<h1>Fight #{{ object.pk }}</h1>
+<p>{{ object.fighter_a }} vs {{ object.fighter_b }} —
+   {{ object.rating_set }} @ {{ object.event }}
+   {% if object.voided %}<strong>(voided: {{ object.void_reason }})</strong>{% endif %}</p>
+<form method="post">{% csrf_token %}
+  {% if not object.voided %}
+  <p><label>Result:
+    <select name="result">
+      {% for value, label in results %}
+      <option value="{{ value }}" {% if value == object.result %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select></label></p>
+  <p><button type="submit">Save correction</button></p>
+  {% endif %}
+  <p><label>Reason (audit trail): <input type="text" name="reason"
+      value="{{ request.GET.reason|default:'' }}"></label></p>
+  {% if not object.voided %}
+  <p><label><input type="checkbox" name="void" value="1"> Void this bout
+     (wrong fight / wrong event)</label></p>
+  <p><button type="submit">Apply</button></p>
+  {% else %}
+  <p class="muted">Voided fights are immutable; use the admin to restore.</p>
+  {% endif %}
+</form>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "ratings/base.html" %}
+{% block content %}
+<h1>Clubs</h1>
+<table class="dt">
+<thead><tr><th>Club</th><th>Country</th><th class="num">Fighters</th></tr></thead>
+<tbody>{% for c in object_list %}
+<tr><td>{{ c.name }}</td><td>{{ c.country }}</td><td class="num">{{ c.n_fighters }}</td></tr>
+{% endfor %}</tbody></table>
+{% endblock %}

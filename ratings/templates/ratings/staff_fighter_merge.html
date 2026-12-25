@@ -1,0 +1,47 @@
+{% extends "ratings/base.html" %}
+{% block title %}Merge fighters — OpenHEMA{% endblock %}
+{% block content %}
+<h1>Merge duplicate fighters</h1>
+<form method="get">
+  <input type="text" name="q" value="{{ request.GET.q }}" placeholder="name…">
+  <button type="submit">Search</button>
+</form>
+
+{% if exact or suggested %}
+<h2>Results</h2>
+{% for f in exact %}
+<p>✅ <strong>{{ f.name }}</strong> ({{ f.club|default:"—" }}) —
+  fights: {{ f.fights_as_a.count|add:f.fights_as_b.count }}
+  <a href="{% url 'fighter' f.pk %}">profile</a></p>
+{% endfor %}
+{% for f in suggested %}
+<p>≈ {{ f.name }} ({{ f.club|default:"—" }}) —
+  <a href="{% url 'fighter' f.pk %}">profile</a></p>
+{% endfor %}
+{% endif %}
+
+<form method="post">{% csrf_token %}
+  <p>Keep (primary): <input type="number" name="primary"
+      value="{{ request.POST.primary|default:'' }}" required></p>
+  <p>Remove (duplicate): <input type="number" name="duplicate"
+      value="{{ request.POST.duplicate|default:'' }}" required></p>
+  <p>Reason: <input type="text" name="reason" value="{{ request.POST.reason|default:'' }}"></p>
+  <button type="submit">Preview</button>
+  <button type="submit" name="confirm" value="1"
+          onclick="return confirm('Apply this merge?')">Apply merge</button>
+  <p class="muted">Preview runs the merge and immediately reverts it, so you
+     can see the effect on ratings before committing.</p>
+</form>
+
+<h2>Recent merges</h2>
+<table class="dt">
+<thead><tr><th>When</th><th>Into</th><th>Absorbed</th><th>By</th><th>Reason</th><th></th></tr></thead>
+<tbody>{% for m in merges %}
+<tr><td>{{ m.created|date:"Y-m-d H:i" }}</td>
+<td><a href="{% url 'fighter' m.object_id %}">fighter #{{ m.object_id }}</a></td>
+<td>fighter #{{ m.after.merged }}</td>
+<td>{{ m.actor|default:"system" }}</td><td>{{ m.reason }}</td>
+<td><form method="post" action="{% url 'merge_undo' m.pk %}">{% csrf_token %}
+  <button type="submit">Undo</button></form></td></tr>
+{% empty %}<tr><td colspan="6">No merges yet.</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

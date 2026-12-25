@@ -1,0 +1,19 @@
+{% extends "ratings/base.html" %}
+{% block title %}{{ object.name }} — OpenHEMA{% endblock %}
+{% block content %}
+<h1>{{ object.name }}</h1>
+<p class="muted">{{ object.start_date }} — {{ object.location }} — {{ object.org }}</p>
+{% for rs, fights in by_set.items %}
+<h2>{{ rs }}</h2>
+<table class="dt">
+<thead><tr><th>Fighter A</th><th>Fighter B</th><th>Winner</th><th>Stage</th><th class="num">P(A)</th><th></th></tr></thead>
+<tbody>{% for f in fights %}
+<tr>
+<td><a href="{% url 'fighter' f.fighter_a_id %}">{{ f.fighter_a }}</a></td>
+<td><a href="{% url 'fighter' f.fighter_b_id %}">{{ f.fighter_b }}</a></td>
+<td>{% if f.winner %}{{ f.winner }}{% else %}draw{% endif %}</td><td>{{ f.stage }}</td>
+<td class="num">{{ f.win_chance_a|floatformat:2|default_if_none:"—" }}</td>
+<td>{% if user.is_staff %}<a href="{% url 'fight_edit' f.pk %}">edit</a>{% endif %}</td></tr>
+{% endfor %}</tbody></table>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "ratings/base.html" %}
+{% block content %}
+<h1>{{ object.event_name }} — {{ object.status }}</h1>
+<p class="muted">{{ object.event_date }} {{ object.location }} (submission #{{ object.pk }})</p>
+
+{% if object.errors %}
+<h2>Errors</h2>
+<ul class="errors">{% for e in object.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+
+<h2>Rows ({{ object.rows|length }})</h2>
+<table class="dt">
+<thead><tr><th>Division</th><th>A</th><th>B</th><th>Winner</th></tr></thead>
+<tbody>{% for r in object.rows %}
+<tr><td>{{ r.division }}</td><td>{{ r.fighter_a }}</td>
+<td>{{ r.fighter_b }}</td><td>{{ r.winner }}</td></tr>
+{% endfor %}</tbody></table>
+
+{% if object.status == "valid" %}
+<form method="post">{% csrf_token %}
+<button type="submit">Accept &amp; rate</button>
+</form>
+{% elif object.status == "accepted" %}
+<p>Accepted into <a href="{% url 'event' object.event.pk %}">{{ object.event }}</a>.</p>
+{% endif %}
+{% endblock %}

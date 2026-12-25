@@ -1,0 +1,11 @@
+{% extends "ratings/base.html" %}
+{% block content %}
+<h1>Submit results</h1>
+<p class="muted">CSV columns:
+<code>division, fighter_a, club_a, fighter_b, club_b, winner(a|b|d), stage(pool|bracket)</code>
+— division must match a rating category name exactly.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<table>{{ form.as_p }}</table>
+<button type="submit">Upload</button>
+</form>
+{% endblock %}
